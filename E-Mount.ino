@@ -137,7 +137,11 @@ void setLowspeedMode(){
   if(highspeedMode == false) {
     return;
   }
+  // Re-apply pin assignments before begin() to avoid reverting to hardware defaults
+  Serial1.setRX(0);
+  Serial1.setTX(LISTEN_ONLY ? 5 : 1);
   Serial1.begin(750000, SERIAL_8N1);
+  Serial2.setRX(9);
   Serial2.begin(750000, SERIAL_8N1);
   highspeedMode = false;
 }
@@ -146,7 +150,11 @@ void setHighspeedMode(){
   if(highspeedMode) {
     return;
   }
+  // Re-apply pin assignments before begin() to avoid reverting to hardware defaults
+  Serial1.setRX(0);
+  Serial1.setTX(LISTEN_ONLY ? 5 : 1);
   Serial1.begin(1500000, SERIAL_8N1);
+  Serial2.setRX(9);
   Serial2.begin(1500000, SERIAL_8N1);
   highspeedMode = true;
 }

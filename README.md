@@ -23,3 +23,12 @@ To interface with a camera you can construct a jig using a macro extension tube 
 ![Circuit Diagram](/circuitdiagram.png)
 
 Appologies for the quality of the above diagram (it's easier than modeling the whole Teensy in Eagle)
+
+> **Note on pin assignments (see issue [#1](https://github.com/LexOptical/E-Mount/issues/1)):** The circuit diagram above reflects the **LISTEN_ONLY** wiring, where Teensy PIN0 (Serial1 RX) is connected to the LENS7 data line for passive sniffing.
+>
+> When operating in **non-LISTEN_ONLY mode** (emulating a lens), the firmware also uses **PIN1 (Serial1 TX)** to send data back to the camera body. In this mode, PIN1 must also be connected to the LENS7 data line. The firmware automatically selects the correct TX pin in `setup()` based on the `LISTEN_ONLY` flag in `Config.h`.
+>
+> | Mode | PIN0 (Serial1 RX) | PIN1 (Serial1 TX) | PIN9 (Serial2 RX) |
+> |------|-------------------|-------------------|-------------------|
+> | LISTEN_ONLY | LENS7 (lens->body) | unused (routed to PIN5) | Body->lens line |
+> | Emulation | Body->lens line | LENS7 (lens->body) | Body->lens line |
