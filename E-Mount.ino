@@ -44,11 +44,11 @@ void finishMessage() {
 void setup() {
     Serial.begin(115200);
 
-    Serial1.setRX(0);
-    Serial1.setTX(LISTEN_ONLY ? 5 : 1);
+    Serial1.setRX(PIN_SERIAL1_RX);
+    Serial1.setTX(LISTEN_ONLY ? PIN_SERIAL1_TX_LISTEN : PIN_SERIAL1_TX_ACTIVE);
     Serial1.begin(750000, SERIAL_8N1);
 
-    Serial2.setRX(9);
+    Serial2.setRX(PIN_SERIAL2_RX);
     Serial2.begin(750000, SERIAL_8N1);
 
     pinMode(PIN_BODY_VD_LENS, INPUT);
@@ -138,10 +138,10 @@ void setLowspeedMode(){
     return;
   }
   // Re-apply pin assignments before begin() to avoid reverting to hardware defaults
-  Serial1.setRX(0);
-  Serial1.setTX(LISTEN_ONLY ? 5 : 1);
+  Serial1.setRX(PIN_SERIAL1_RX);
+  Serial1.setTX(LISTEN_ONLY ? PIN_SERIAL1_TX_LISTEN : PIN_SERIAL1_TX_ACTIVE);
   Serial1.begin(750000, SERIAL_8N1);
-  Serial2.setRX(9);
+  Serial2.setRX(PIN_SERIAL2_RX);
   Serial2.begin(750000, SERIAL_8N1);
   highspeedMode = false;
 }
@@ -151,10 +151,10 @@ void setHighspeedMode(){
     return;
   }
   // Re-apply pin assignments before begin() to avoid reverting to hardware defaults
-  Serial1.setRX(0);
-  Serial1.setTX(LISTEN_ONLY ? 5 : 1);
+  Serial1.setRX(PIN_SERIAL1_RX);
+  Serial1.setTX(LISTEN_ONLY ? PIN_SERIAL1_TX_LISTEN : PIN_SERIAL1_TX_ACTIVE);
   Serial1.begin(1500000, SERIAL_8N1);
-  Serial2.setRX(9);
+  Serial2.setRX(PIN_SERIAL2_RX);
   Serial2.begin(1500000, SERIAL_8N1);
   highspeedMode = true;
 }

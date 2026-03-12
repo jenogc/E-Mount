@@ -1,6 +1,20 @@
 #ifndef Constants_h
 #define Constants_h
 
+// ---------------------------------------------------------------------------
+// Serial pin assignments
+// ---------------------------------------------------------------------------
+// Serial1 carries the lens<->body data line (LENS7).
+//   RX = PIN_SERIAL1_RX         (always reads lens->body direction)
+//   TX = PIN_SERIAL1_TX_ACTIVE  (non-LISTEN_ONLY: sends lens->body)
+//   TX = PIN_SERIAL1_TX_LISTEN  (LISTEN_ONLY: routed to unused pin)
+//
+// Serial2 carries the body<->lens data line (BODY7).
+//   RX = PIN_SERIAL2_RX         (reads body->lens direction)
+const int PIN_SERIAL1_RX         = 0;
+const int PIN_SERIAL1_TX_ACTIVE  = 1;
+const int PIN_SERIAL1_TX_LISTEN  = 5;  // TX routed here when not transmitting
+const int PIN_SERIAL2_RX         = 9;
 
 const String LENS_TO_BODY = "Lens->Body ";
 const String BODY_TO_LENS = "Body->Lens ";
